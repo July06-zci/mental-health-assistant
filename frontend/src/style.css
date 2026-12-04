@@ -1,0 +1,183 @@
+/* ============================================================
+   全局基础样式 + 设计 token
+   ============================================================ */
+:root {
+  /* Element Plus 表格行悬停色（统一成品牌淡绿灰） */
+  --el-table-row-hover-bg-color: #f3f8f4;
+
+  /* 品牌色：治愈系鼠尾草绿，贴近自然与心理健康主题 */
+  --brand-50: #f2f7f3;
+  --brand-100: #e3efe6;
+  --brand-200: #c8e0cf;
+  --brand-300: #a3cbaf;
+  --brand-400: #7db38f;
+  --brand-500: #5b9a72;
+  --brand-600: #4a8260;
+  --brand-700: #3c6a4e;
+  --brand-gradient: linear-gradient(135deg, #7db38f 0%, #8fbf9f 52%, #a9cdb4 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #eef6f0 0%, #f2f8f3 100%);
+
+  /* 语义色 */
+  --success: #34c77b;
+  --warning: #f5a623;
+  --danger: #f56c6c;
+
+  /* 文本 */
+  --text-primary: #1f2333;
+  --text-regular: #4b5265;
+  --text-secondary: #7b8394;
+  --text-placeholder: #a9b0bd;
+
+  /* 背景与描边 */
+  --bg-page: #f4f7f4;
+  --bg-card: #ffffff;
+  --border-color: #e4ebe5;
+  --border-light: #eef4ef;
+
+  /* 圆角与阴影 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --shadow-xs: 0 1px 2px rgba(31, 35, 51, 0.04);
+  --shadow-sm: 0 2px 10px rgba(31, 35, 51, 0.05);
+  --shadow-md: 0 8px 26px rgba(31, 35, 51, 0.07);
+  --shadow-lg: 0 18px 48px rgba(31, 35, 51, 0.1);
+  --shadow-brand: 0 10px 26px rgba(91, 154, 114, 0.28);
+
+  --font-sans: 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei',
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Element Plus 主题色对齐 */
+  --el-color-primary: #5b9a72;
+  --el-color-primary-light-3: #9cc4a8;
+  --el-color-primary-light-5: #bcd8c5;
+  --el-color-primary-light-7: #d4e6d8;
+  --el-color-primary-light-8: #e2efe5;
+  --el-color-primary-light-9: #f1f7f2;
+  --el-color-primary-dark-2: #4a8260;
+  --el-border-radius-base: 9px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0;
+}
+
+/* 统一滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9dce6;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c3c8d6;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 通用卡片 */
+.surface {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 品牌渐变文字 */
+.gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Element Plus 细节微调 */
+.el-button--primary {
+  --el-button-bg-color: var(--brand-500);
+  --el-button-border-color: var(--brand-500);
+  --el-button-hover-bg-color: var(--brand-600);
+  --el-button-hover-border-color: var(--brand-600);
+  --el-button-active-bg-color: var(--brand-700);
+}
+
+.el-message-box {
+  border-radius: var(--radius-lg);
+}
+
+.el-message {
+  border-radius: 10px;
+}
+
+.el-dialog {
+  border-radius: var(--radius-lg);
+}
+
+/* 过渡动画 */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ---------- 表格悬停修复 ----------
+   Element Plus 的悬停有两套机制：
+   1) JS 给行加 .hover-row 类 —— 滚动/弹窗/刷新数据后该类的残留不会自动清除；
+   2) .el-table--enable-row-hover tr:hover 的 CSS 规则 —— 作用在最外层 tr 上。
+   这里按优先级从低到高排列：默认白底 < 屏掉残留 hover-row < 真实 :hover，
+   保证鼠标压着一定有反馈，鼠标离开一定恢复白底。 */
+.el-table .el-table__body tr > td.el-table__cell {
+  background-color: #fff !important;
+}
+
+/* 残留的 hover-row（鼠标已离开）——强制回白底 */
+.el-table .el-table__body tr.hover-row > td.el-table__cell {
+  background-color: #fff !important;
+}
+
+/* 真实悬停：类名数量（5）高于上面两条，且声明在最后，必定生效 */
+.el-table .el-table__body tr:hover > td.el-table__cell.el-table__cell {
+  background-color: #f3f8f4 !important;
+}

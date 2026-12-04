@@ -1,0 +1,1 @@
+function e(e){return e?/^(https?:)?\/\//.test(e)||e.startsWith(`data:`)?e:``.replace(/\/$/,``)+`/`+e.replace(/^\//,``):``}var t=`/api/psychological-chat/stream`;export{e as n,t};

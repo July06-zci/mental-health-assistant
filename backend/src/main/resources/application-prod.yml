@@ -1,0 +1,16 @@
+# ============================================================
+# 生产 profile：用 --spring.profiles.active=prod 启用
+# ============================================================
+# 关键差异：关闭自动停机。
+# 默认 profile 的 heartbeat 自动停机是"本机双击启动、关页面即停"的
+# 便利设计；但部署到服务器或 GitHub 展示时，进程必须持续运行，
+# 所以生产 profile 强制关闭。
+
+auto-shutdown:
+  enabled: false
+
+# 生产环境进一步收紧日志，避免 SQL 参数（含密码哈希）进日志
+logging:
+  level:
+    root: warn
+    com.itzw.assistant: info

@@ -1,0 +1,53 @@
+# ============ 项目根目录 .gitignore ============
+# 目标：GitHub 展示用，确保提交的是"干净源码"，不含构建垃圾、本地数据、密钥、备份
+
+# --- 备份与临时目录（整理时的历史残留，绝不能上传）---
+_backup_garbage/
+*.old
+*.bak
+*.tmp
+
+# --- 环境变量文件（可能含真实密钥/口令）---
+.env
+.env.*
+!.env.example
+*.env.local
+
+# --- AI 服务密钥（本地文件，绝不提交）---
+backend/.ai-key
+*.ai-key
+
+# --- IDE 与编辑器 ---
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# --- 日志 ---
+*.log
+logs/
+
+# --- 系统文件 ---
+Thumbs.db
+desktop.ini
+
+# ============ 后端 (backend/) ============
+# Maven 构建输出
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+# 用户上传的图片（文章配图/头像，属于运行时数据）
+backend/uploads/
+# 根节点误解压的依赖 class 残留
+backend/com/
+backend/META-INF/
+
+# ============ 前端 (frontend/) ============
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+# 前端 dist 会被复制到 backend/static，这里不重复提交
+
+# 说明：backend/src/main/resources/static/ 下的前端构建产物
+# 是"单 jar 可直接运行"的必要内容，保留在仓库中（每次构建脚本会全量刷新）

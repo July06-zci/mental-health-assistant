@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: mental-health-assistant
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mental_health?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    # 安全约定：应用使用最小权限专用账号（仅 mental_health 库的增删改查），
+    # 而不是 root —— 即使应用被打穿，攻击者也拿不到整个 MySQL 的控制权。
+    #
+    # ⚠️ 数据库口令绝不写进仓库（此处只有占位符 CHANGE_ME）。
+    # 本地开发 / 部署前必须通过环境变量提供真实口令：
+    #   Windows PowerShell: $env:DB_PASSWORD='你的数据库密码'
+    #   Linux/macOS:        export DB_PASSWORD='你的数据库密码'
+    # 详见 README.md「环境变量」章节与 application-example.yml。
+    username: ${DB_USERNAME:xinyu_app}
+    password: ${DB_PASSWORD:CHANGE_ME}
+
+  ai:
+    openai:
+      chat:
+        options:
+          model: ${AI_MODEL:Pro/deepseek-ai/DeepSeek-V3}
+          temperature: 0.7
+          tool-calling:
+            enabled: true
+        completions-path: /v1/chat/completions
+      # 安全约定：真实 Key 只通过环境变量注入，绝不写进仓库。
+      #   Windows: set AI_API_KEY=sk-xxx   然后重启服务
+      # 未配置时使用占位符，服务可启动，但 AI 对话功能不可用。
+      api-key: ${AI_API_KEY:sk-PLACEHOLDER-set-AI_API_KEY-env}
+      base-url: ${AI_BASE_URL:https://api.siliconflow.cn}
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+  web:
+    resources:
+      static-locations: classpath:/static/,file:uploads/
+      # 前端页面禁用启发式缓存：浏览器每次都向服务器确认 index.html 是否更新，
+      # 避免更新版本后浏览器仍执行旧 JS 导致行为异常（assets 文件名带 hash，可放心缓存）
+      cache:
+        cachecontrol:
+          no-cache: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+# 服务器配置
+server:
+  port: 1236
+
+# JWT配置
+# 安全约定：secret 通过环境变量 JWT_SECRET 注入；未配置时启动会自动生成
+# 随机密钥（重启后所有登录态失效），绝不允许把真实密钥提交到仓库。
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: 86400000  # 24小时（毫秒）
+  refresh-expiration: 604800000  # 7天（毫秒）
+  header: Authorization  # token头部名称
+  token-prefix: "Bearer "  # token前缀
+
+# 自动停机：所有页面关闭且超过 timeout-ms 无访问后，服务自动退出。
+# 配合「启动心屿.bat」实现双击启动、关页面即停；IDEA 里开发调试时
+# 可用环境变量 AUTO_SHUTDOWN_ENABLED=false 关闭，避免写着写着进程没了。
+auto-shutdown:
+  enabled: ${AUTO_SHUTDOWN_ENABLED:true}
+  timeout-ms: 90000
+
+# 生产环境日志保持 info：
+# debug 级别会把 MyBatis 的 SQL 与参数打进日志（含密码哈希等敏感数据）
+logging:
+  level:
+    root: info
+    com.itzw.assistant: info

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="心屿 · 心理健康 AI 助手，提供随时可聊的 AI 心理陪伴、情绪日记与专业心理知识库。" />
+    <meta name="theme-color" content="#5b9a72" />
+    <title>心屿</title>
+    <script type="module" crossorigin src="/assets/index-iCchwnPg.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-hePW80VL.js">
+    <link rel="modulepreload" crossorigin href="/assets/request-BmJ_678P.js">
+    <link rel="modulepreload" crossorigin href="/assets/config-BaY5a5AB.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-B2Be5vVm.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- 在线心跳：页面打开期间每 30 秒上报一次；所有页面关闭后服务将自动停止（见后端 auto-shutdown 配置） -->
+    <script>
+      (function () {
+        var ping = function () {
+          try { fetch('/api/heartbeat', { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) {}
+        };
+        ping();
+        setInterval(ping, 30000);
+      })();
+    </script>
+  </body>
+</html>

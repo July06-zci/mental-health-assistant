@@ -1,0 +1,38 @@
+# ============================================================
+# 配置范本（不是运行时配置，仅供查阅）
+# ============================================================
+# 真实配置在 application.yml，敏感值全部通过环境变量注入。
+# 本项目已把所有密钥/口令从代码中移除，克隆后必须设置以下环境变量才能运行。
+
+# --- 必填：数据库 ---
+# DB_USERNAME   数据库账号，建议最小权限专用账号（仅 mental_health 库）
+# DB_PASSWORD   数据库口令（application.yml 默认值为占位符 CHANGE_ME，不配会连不上库）
+
+# --- 必填（AI 功能）：硅基流动 API Key ---
+# AI_API_KEY    形如 sk-xxx，在 https://cloud.siliconflow.cn 申请
+#              不配也能启动，但 AI 对话/情绪洞察功能不可用
+
+# --- 可选：大模型 ---
+# AI_MODEL           默认 Pro/deepseek-ai/DeepSeek-V3
+# AI_BASE_URL        默认 https://api.siliconflow.cn
+
+# --- 可选：JWT ---
+# JWT_SECRET         JWT 签名密钥；不配则每次启动随机生成（重启后登录态失效）
+#                    生产环境务必设置为一个至少 32 字符的随机串
+
+# --- 可选：自动停机（本机双击启动的省电设计）---
+# AUTO_SHUTDOWN_ENABLED  默认 true（页面关闭 90 秒后自动退出）
+#                        部署到服务器/长期运行时设为 false
+#                        或用 prod profile 启动（application-prod.yml 已关闭）
+
+# --- 端口 ---
+# server.port 默认 1236，可用 --server.port=xxxx 覆盖
+
+# ============================================================
+# Windows PowerShell 一键设置示例
+# ============================================================
+# $env:DB_USERNAME='xinyu_app'
+# $env:DB_PASSWORD='你的真实口令'
+# $env:AI_API_KEY='sk-你的key'
+# $env:JWT_SECRET='一段至少32字符的随机字符串'
+# mvnw spring-boot:run
