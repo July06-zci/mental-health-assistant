@@ -97,8 +97,12 @@ mental-health-assistant/
 │   │   ├── api/ router/ stores/ utils/
 │   │   └── style.css           # 设计 token（主题色集中管理）
 │   └── package.json
+├── docs/database/              # 建表脚本 + 干净演示数据
+│   ├── schema.sql              # 6 张表结构
+│   └── seed.sql                # 演示账号 + 科普文章（无真实隐私数据）
 ├── build.bat / build.sh        # 一键构建（前端 → static → jar）
 ├── start.bat                   # 一键启动
+├── LICENSE                     # MIT 许可证
 └── README.md
 ```
 
