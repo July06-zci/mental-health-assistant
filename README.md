@@ -142,18 +142,24 @@ mysql -uroot -p mental_health < docs/database/seed.sql
 | 管理员 | `demo_admin` | `demo123456` |
 | 普通用户 | `demo_user` | `demo123456` |
 
-### 2. 配置环境变量
+### 2. 配置数据库口令（本地启动）
 
-**Windows PowerShell**：
+项目出于安全考虑，代码里只有占位符 `CHANGE_ME`，真实口令通过本地文件提供（**这些文件已 gitignore，不会上传 GitHub**）：
 
-```powershell
-$env:DB_USERNAME='xinyu_app'
-$env:DB_PASSWORD='你的数据库口令'
-$env:AI_API_KEY='sk-你的硅基流动Key'      # 不配也能启动，但 AI 功能不可用
-$env:JWT_SECRET='一段至少32字符的随机字符串'
-```
+| 文件 | 内容 | 用途 |
+| --- | --- | --- |
+| `backend/.db-password` | 数据库口令明文 | `start.bat` 自动读取 |
+| `backend/.ai-key` | 硅基流动 API Key | `start.bat` 自动读取，AI 功能需要 |
+
+在你的本地创建这两个文件即可，之后**双击 `start.bat` 就能启动**，不用手动设环境变量。
+
+**如果要在 IDEA 里直接点运行**，用 `local` profile：
+- Run Configuration → Active profiles 填 `local`
+- 或命令行：`mvnw spring-boot:run -Dspring-boot.run.profiles=local`
+- 本地口令配置放在 `backend/src/main/resources/application-local.yaml`（同样已 gitignore）
 
 > 完整变量说明见 [`backend/src/main/resources/application-example.yml`](backend/src/main/resources/application-example.yml)
+> 部署到服务器时用 prod profile，走环境变量注入，不加载本地文件。
 
 ### 3. 一键构建 + 启动
 
