@@ -13,9 +13,13 @@ _backup_garbage/
 !.env.example
 *.env.local
 
-# --- AI 服务密钥（本地文件，绝不提交）---
+# --- AI 服务密钥与数据库口令（本地文件，绝不提交）---
 backend/.ai-key
 *.ai-key
+backend/.db-password
+*.db-password
+# 本地开发 profile（含真实口令，绝不提交）
+backend/src/main/resources/application-local.yaml
 
 # --- IDE 与编辑器 ---
 .idea/

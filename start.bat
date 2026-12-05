@@ -8,6 +8,14 @@ REM ============================================================
 setlocal
 cd /d "%~dp0"
 
+REM 数据库口令从本地文件读取（该文件已 gitignore，不会提交到仓库）
+if exist "backend\.db-password" (
+  for /f "usebackq delims=" %%p in ("backend\.db-password") do set "DB_PASSWORD=%%p"
+  echo 已从 backend\.db-password 读取数据库口令
+) else (
+  echo [警告] 未找到 backend\.db-password，请设置 DB_PASSWORD 环境变量
+)
+
 REM AI Key 从本地文件读取（该文件已 gitignore，不会提交到仓库）
 if exist "backend\.ai-key" (
   for /f "usebackq delims=" %%k in ("backend\.ai-key") do set "AI_API_KEY=%%k"
