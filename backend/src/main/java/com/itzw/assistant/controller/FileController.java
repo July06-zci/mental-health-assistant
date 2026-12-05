@@ -4,7 +4,7 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
 import com.itzw.assistant.common.Result;
-import com.itzw.assistant.common.ResultCode;
+import com.itzw.assistant.config.FileStorageConfig;
 import com.itzw.assistant.exception.BusinessException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,11 +12,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Map;
 
 /**
@@ -32,8 +30,11 @@ import java.util.Map;
 @RequestMapping("/api/file")
 public class FileController {
 
-    // 上传根目录（相对项目根）。也请在 application.yml 里配置静态资源映射到该目录。
-    private static final String UPLOAD_DIR = "uploads";
+    private final FileStorageConfig fileStorageConfig;
+
+    public FileController(FileStorageConfig fileStorageConfig) {
+        this.fileStorageConfig = fileStorageConfig;
+    }
 
     @PostMapping("/upload")
     public Result<Map<String, String>> upload(
@@ -67,16 +68,17 @@ public class FileController {
             throw new BusinessException("图片内容校验失败，请上传真实的图片文件");
         }
 
-        // 3. 生成存储相对路径：uploads/{业务类型}/{年月}/{uuid}.{后缀}
+        // 3. 生成存储相对路径：uploads/{业务类型}/{年月}/{uuid}.{后缀}（写入数据库）
         String biz = businessType == null || businessType.isBlank() ? "COMMON" : businessType;
         String yearMonth = DateUtil.format(DateUtil.date(), "yyyy-MM");
-        String relativePath = UPLOAD_DIR + "/" + biz + "/" + yearMonth + "/"
+        String relativePath = FileStorageConfig.RELATIVE_PREFIX + biz + "/" + yearMonth + "/"
                 + IdUtil.fastSimpleUUID() + "." + ext;
 
         try {
-            Path dir = Paths.get(relativePath).getParent();
-            Files.createDirectories(dir);
-            Files.write(Paths.get(relativePath), bytes);
+            // 文件写到统一配置的绝对目录，不依赖启动工作目录
+            Path absolute = fileStorageConfig.resolve(relativePath);
+            Files.createDirectories(absolute.getParent());
+            Files.write(absolute, bytes);
         } catch (IOException e) {
             throw new BusinessException("文件保存失败：" + e.getMessage());
         }
