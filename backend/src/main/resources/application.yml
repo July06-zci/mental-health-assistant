@@ -2,6 +2,12 @@ spring:
   application:
     name: mental-health-assistant
 
+  # 无条件加载本地密钥文件（已 gitignore）。
+  # optional: 前缀保证其他人 clone 仓库后即使没有该文件也能正常启动，
+  # 此时走下面的环境变量 / 占位符逻辑。
+  config:
+    import: optional:classpath:application-secret.yaml
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/mental_health?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
